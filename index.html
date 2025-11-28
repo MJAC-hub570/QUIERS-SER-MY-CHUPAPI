@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quieres ser mi chupapi del marito? 🩺</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@700;900&family=Source+Sans+Pro&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb, #90caf9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+            color: #1565c0;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            background: linear-gradient(135deg, #ffffff, #f8fdff);
+            padding: 50px 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(30, 136, 229, 0.2);
+            max-width: 750px;
+            backdrop-filter: blur(10px);
+            border: 3px solid #bbdefb;
+            transform: scale(0.9);
+            animation: aparecer 1.5s ease-out forwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #2196f3, #1565c0, #2196f3);
+        }
+
+        @keyframes aparecer {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        h1 {
+            font-size: 2.8em;
+            margin-bottom: 25px;
+            color: #1565c0;
+            text-shadow: 2px 2px 4px rgba(21, 101, 192, 0.1);
+            position: relative;
+            font-family: 'Roboto', sans-serif;
+            font-weight: 900;
+        }
+
+        h1:after {
+            content: "🩺💉❤️";
+            position: absolute;
+            right: -70px;
+            top: -5px;
+            animation: float 4s ease-in-out infinite;
+            font-size: 0.6em;
+        }
+
+        h1:before {
+            content: "📚🔬💊";
+            position: absolute;
+            left: -70px;
+            top: -5px;
+            animation: float 4s ease-in-out infinite reverse;
+            font-size: 0.6em;
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            color: #0d47a1;
+            margin-bottom: 30px;
+            font-style: italic;
+            background: #e3f2fd;
+            padding: 10px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            border: 2px dashed #64b5f6;
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        #siBtn {
+            background: linear-gradient(45deg, #1565c0, #1976d2, #1565c0);
+            background-size: 200% 200%;
+            color: white;
+            border: none;
+            padding: 20px 45px;
+            font-size: 1.6em;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 25px rgba(21, 101, 192, 0.4);
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            animation: gradientMove 3s infinite;
+            font-family: 'Roboto', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        #siBtn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(21, 101, 192, 0.6);
+        }
+
+        #siBtn:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 15px;
+            z-index: -1;
+        }
+
+        #noBtn {
+            background: linear-gradient(to right, #78909c, #90a4ae);
+            color: white;
+            border: none;
+            padding: 20px 45px;
+            font-size: 1.6em;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(120, 144, 156, 0.3);
+            font-weight: bold;
+            font-family: 'Roboto', sans-serif;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #noBtn:hover {
+            transform: translateY(-3px);
+        }
+
+        #mensajeFinal {
+            font-size: 2.2em;
+            color: #1565c0;
+            margin: 35px 0;
+            display: none;
+            animation: aparecer 1s ease-out;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            line-height: 1.4;
+            font-family: 'Roboto', sans-serif;
+            font-weight: 700;
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid #2196f3;
+        }
+
+        .emojis {
+            font-size: 3.5em;
+            margin-top: 25px;
+            display: none;
+            animation: flotar 3s ease-in-out infinite;
+        }
+
+        .emoji-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .emoji {
+            position: absolute;
+            font-size: 1.8em;
+            opacity: 0;
+            animation: emojiFloat 8s linear forwards;
+        }
+
+        .decoraciones {
+            position: absolute;
+            font-size: 2.5em;
+            opacity: 0.6;
+            z-index: 0;
+            animation: girar 25s linear infinite;
+        }
+
+        .decoraciones:nth-child(2n) {
+            animation-direction: reverse;
+        }
+
+        .compañeros {
+            position: absolute;
+            font-size: 4em;
+            bottom: 40px;
+            display: none;
+            z-index: 5;
+            animation: bailar 2s ease-in-out infinite;
+        }
+
+        .mensaje-compañeros {
+            font-size: 1.5em;
+            margin-top: 25px;
+            color: #0d47a1;
+            opacity: 0.9;
+            display: none;
+            animation: aparecer 2s ease-out;
+            font-family: 'Source Sans Pro', sans-serif;
+            background: #f3f9ff;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #bbdefb;
+        }
+
+        .mensajes-bromas {
+            position: absolute;
+            background: white;
+            padding: 15px 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            font-size: 1.3em;
+            display: none;
+            z-index: 20;
+            font-family: 'Source Sans Pro', sans-serif;
+            max-width: 300px;
+            text-align: center;
+            border: 2px solid #64b5f6;
+            color: #1565c0;
+        }
+
+        .juramento {
+            background: #e8f5e9;
+            border: 2px solid #66bb6a;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 25px 0;
+            font-size: 1.1em;
+            color: #2e7d32;
+            text-align: left;
+            display: none;
+        }
+
+        .juramento h3 {
+            color: #1b5e20;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        @keyframes latido {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(5deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+
+        @keyframes flotar {
+            0% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-12px) rotate(8deg); }
+            50% { transform: translateY(-6px) rotate(0deg); }
+            75% { transform: translateY(-12px) rotate(-8deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+
+        @keyframes emojiFloat {
+            0% { 
+                transform: translateY(100vh) rotate(0deg) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+                transform: translateY(80vh) rotate(0deg) scale(1);
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% { 
+                transform: translateY(-100px) rotate(360deg) scale(1);
+                opacity: 0;
+            }
+        }
+
+        @keyframes girar {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes bailar {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            25% { transform: translateX(-8px) rotate(-3deg); }
+            75% { transform: translateX(8px) rotate(3deg); }
+        }
+
+        .firework {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            box-shadow: 0 0 15px #1565c0;
+            z-index: 2;
+            animation: fireworkExplode 1.5s ease-out forwards;
+        }
+
+        @keyframes fireworkExplode {
+            0% { 
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            100% { 
+                transform: translate(var(--tx), var(--ty)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        .confeti {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background-color: #1565c0;
+            opacity: 0;
+            z-index: 2;
+            animation: confetiCaer 3s linear forwards;
+            border-radius: 50% 50% 50% 0;
+        }
+
+        @keyframes confetiCaer {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .estetoscopio {
+            position: absolute;
+            font-size: 2.5em;
+            z-index: 15;
+            animation: estetoscopioVolar 2s linear forwards;
+            opacity: 0;
+        }
+
+        @keyframes estetoscopioVolar {
+            0% {
+                transform: scale(0) translate(0, 0);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1) translate(0, -40px);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(0.5) translate(var(--tx), var(--ty));
+                opacity: 0;
+            }
+        }
+
+        .emoji-pulso {
+            position: absolute;
+            font-size: 1.8em;
+            animation: pulso 1s infinite;
+            z-index: 5;
+        }
+
+        @keyframes pulso {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.7; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .signo-vital {
+            position: absolute;
+            font-size: 1.2em;
+            color: #d32f2f;
+            font-weight: bold;
+            opacity: 0;
+            animation: signoFlotar 6s linear forwards;
+        }
+
+        @keyframes signoFlotar {
+            0% { 
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% { 
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="emoji-container" id="emojiContainer"></div>
+    <div class="decoraciones" style="top: 8%; left: 4%;">🩺</div>
+    <div class="decoraciones" style="top: 12%; right: 8%;">💊</div>
+    <div class="decoraciones" style="bottom: 18%; left: 6%;">🔬</div>
+    <div class="decoraciones" style="bottom: 12%; right: 4%;">📚</div>
+    
+    <div class="container">
+        <h1>¿Quieres ser mi chupapi del marito? 👨‍⚕️</h1>
+        
+        <div class="subtitle">
+            Compañeros de medicina, cómplices de estudios y terror de los parciales
+        </div>
+        
+        <div class="buttons-container">
+            <button id="siBtn">🩺 ¡POR SUPUESTO, DOCTOR!</button>
+            <button id="noBtn">😥 Tal vez después de anatomía...</button>
+        </div>
+        
+        <div id="mensajeFinal">¡JURAMENTO CHUPAPI ACEPTADO! 👨‍⚕️<br>Compañeros de medicina hasta el final<br>¡Éxito en los parciales! 📚✨</div>
+        <div class="emojis">🩺💉📚🔬👨‍⚕️👩‍⚕️💊❤️</div>
+        <div class="mensaje-compañeros" id="mensajeCompañeros">"De los libros a la práctica, siempre juntos en esta locura médica"</div>
+        
+        <div class="juramento" id="juramento">
+            <h3>📜 Juramento Chupapi Médico</h3>
+            <p>• Prometo ayudarte con los apuntes que te perdiste</p>
+            <p>• Seré tu cómplice en las prácticas de laboratorio</p>
+            <p>• Compartiré los resúmenes antes de los exámenes</p>
+            <p>• Te salvaré cuando te pregunten en clase</p>
+            <p>• Y sobre todo: ¡Seremos el terror del marito juntos!</p>
+        </div>
+    </div>
+
+    <div class="compañeros" id="compañeros">👨‍⚕️👩‍⚕️</div>
+
+    <script>
+        const siBtn = document.getElementById('siBtn');
+        const noBtn = document.getElementById('noBtn');
+        const mensajeFinal = document.getElementById('mensajeFinal');
+        const emojis = document.querySelector('.emojis');
+        const emojiContainer = document.getElementById('emojiContainer');
+        const mensajeCompañeros = document.getElementById('mensajeCompañeros');
+        const compañeros = document.getElementById('compañeros');
+        const juramento = document.getElementById('juramento');
+        
+        let siSize = 1.6;
+        let intentosNo = 0;
+        const mensajesBromas = [
+            "¡Necesito un compañero de disección! 🦴",
+            "¿Vas a dejar que estudie anatomía solo? 😢",
+            "¡Sin ti no paso bioquímica! 🧪",
+            "¡Juntos somos más fuertes contra el marito! 💪",
+            "Piensa en los apuntes que te voy a pasar 📝",
+            "¡Seríamos el mejor equipo médico! 🏥",
+            "¿Quién te va a salvar en las prácticas? 🩹",
+            "¡La carrera es más fácil con amigos! 👥",
+            "Sin ti, ¿quién me explica farmacología? 💊",
+            "¡Únete al lado chupapi! 🔥"
+        ];
+        
+        const emojisMedicos = ["🩺", "💉", "🔬", "💊", "📚", "👨‍⚕️", "👩‍⚕️", "❤️", "🦴", "🧠"];
+        const signosVitales = ["120/80", "❤️ 72", "🌡️ 36.5", "😮‍💨 16", "🩸 O2 98%"];
+        
+        // Crear emojis médicos flotantes
+        function crearEmojis() {
+            const emoji = document.createElement('div');
+            emoji.classList.add('emoji');
+            emoji.textContent = emojisMedicos[Math.floor(Math.random() * emojisMedicos.length)];
+            
+            const left = Math.random() * 100;
+            emoji.style.left = `${left}%`;
+            
+            const size = Math.random() * 1.5 + 1;
+            emoji.style.fontSize = `${size}em`;
+            
+            emojiContainer.appendChild(emoji);
+            
+            setTimeout(() => {
+                emoji.remove();
+            }, 8000);
+        }
+        
+        // Crear signos vitales flotantes
+        function crearSignosVitales() {
+            const signo = document.createElement('div');
+            signo.classList.add('signo-vital');
+            signo.textContent = signosVitales[Math.floor(Math.random() * signosVitales.length)];
+            
+            const left = Math.random() * 100;
+            signo.style.left = `${left}%`;
+            
+            emojiContainer.appendChild(signo);
+            
+            setTimeout(() => {
+                signo.remove();
+            }, 6000);
+        }
+        
+        // Crear múltiples elementos
+        for (let i = 0; i < 15; i++) {
+            setTimeout(crearEmojis, i * 600);
+            setTimeout(crearSignosVitales, i * 800);
+        }
+        
+        // Efecto de fuegos artificiales médicos
+        function crearFuegosArtificiales() {
+            for (let i = 0; i < 60; i++) {
+                setTimeout(() => {
+                    const firework = document.createElement('div');
+                    firework.classList.add('firework');
+                    
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight;
+                    firework.style.left = `${x}px`;
+                    firework.style.top = `${y}px`;
+                    
+                    const colors = ['#1565c0', '#1976d2', '#0d47a1', '#2196f3'];
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    firework.style.backgroundColor = color;
+                    firework.style.boxShadow = `0 0 20px ${color}`;
+                    
+                    const tx = (Math.random() - 0.5) * 150;
+                    const ty = (Math.random() - 0.5) * 150;
+                    firework.style.setProperty('--tx', `${tx}px`);
+                    firework.style.setProperty('--ty', `${ty}px`);
+                    
+                    document.body.appendChild(firework);
+                    
+                    setTimeout(() => {
+                        firework.remove();
+                    }, 1500);
+                }, i * 50);
+            }
+        }
+        
+        // Efecto de confeti
+        function crearConfeti() {
+            for (let i = 0; i < 150; i++) {
+                setTimeout(() => {
+                    const confeti = document.createElement('div');
+                    confeti.classList.add('confeti');
+                    
+                    const x = Math.random() * window.innerWidth;
+                    confeti.style.left = `${x}px`;
+                    confeti.style.top = `-15px`;
+                    
+                    const colors = ['#1565c0', '#1976d2', '#0d47a1', '#2196f3', '#64b5f6'];
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    confeti.style.backgroundColor = color;
+                    
+                    const size = Math.random() * 12 + 8;
+                    confeti.style.width = `${size}px`;
+                    confeti.style.height = `${size}px`;
+                    
+                    const rotation = Math.random() * 360;
+                    confeti.style.transform = `rotate(${rotation}deg)`;
+                    
+                    document.body.appendChild(confeti);
+                    
+                    setTimeout(() => {
+                        confeti.remove();
+                    }, 3000);
+                }, i * 30);
+            }
+        }
+        
+        // Efecto de estetoscopios voladores
+        function crearEstetoscopios() {
+            for (let i = 0; i < 25; i++) {
+                setTimeout(() => {
+                    const estetoscopio = document.createElement('div');
+                    estetoscopio.classList.add('estetoscopio');
+                    estetoscopio.textContent = '🩺';
+                    
+                    const startX = window.innerWidth / 2;
+                    const startY = window.innerHeight / 2;
+                    
+                    estetoscopio.style.left = `${startX}px`;
+                    estetoscopio.style.top = `${startY}px`;
+                    
+                    const tx = (Math.random() - 0.5) * 250;
+                    const ty = (Math.random() - 0.5) * 250;
+                    estetoscopio.style.setProperty('--tx', `${tx}px`);
+                    estetoscopio.style.setProperty('--ty', `${ty}px`);
+                    
+                    document.body.appendChild(estetoscopio);
+                    
+                    setTimeout(() => {
+                        estetoscopio.remove();
+                    }, 2000);
+                }, i * 100);
+            }
+        }
+        
+        // Mostrar mensaje de broma médica
+        function mostrarMensajeBroma() {
+            const mensaje = document.createElement('div');
+            mensaje.classList.add('mensajes-bromas');
+            mensaje.textContent = mensajesBromas[intentosNo % mensajesBromas.length];
+            
+            const x = Math.random() * (window.innerWidth - 300) + 150;
+            const y = Math.random() * (window.innerHeight - 100) + 50;
+            
+            mensaje.style.left = `${x}px`;
+            mensaje.style.top = `${y}px`;
+            mensaje.style.display = 'block';
+            
+            document.body.appendChild(mensaje);
+            
+            setTimeout(() => {
+                mensaje.remove();
+            }, 3000);
+        }
+        
+        // Crear emojis con pulso (como latidos)
+        function crearEmojisPulso() {
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    const emoji = document.createElement('div');
+                    emoji.classList.add('emoji-pulso');
+                    emoji.textContent = emojisMedicos[Math.floor(Math.random() * emojisMedicos.length)];
+                    
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight;
+                    
+                    emoji.style.left = `${x}px`;
+                    emoji.style.top = `${y}px`;
+                    
+                    document.body.appendChild(emoji);
+                    
+                    setTimeout(() => {
+                        emoji.remove();
+                    }, 3000);
+                }, i * 400);
+            }
+        }
+        
+        siBtn.addEventListener('click', function() {
+            // Efectos visuales
+            mensajeFinal.style.display = 'block';
+            emojis.style.display = 'block';
+            mensajeCompañeros.style.display = 'block';
+            compañeros.style.display = 'block';
+            juramento.style.display = 'block';
+            siBtn.style.display = 'none';
+            noBtn.style.display = 'none';
+            document.querySelector('.subtitle').style.display = 'none';
+            
+            // Efectos especiales
+            crearFuegosArtificiales();
+            crearConfeti();
+            crearEstetoscopios();
+            crearEmojisPulso();
+            
+            // Crear más elementos médicos
+            for (let i = 0; i < 15; i++) {
+                setTimeout(crearEmojis, i * 300);
+                setTimeout(crearSignosVitales, i * 400);
+            }
+        });
+        
+        noBtn.addEventListener('mouseover', function() {
+            intentosNo++;
+            
+            // Aumentar el tamaño del botón Sí
+            siSize += 0.4;
+            siBtn.style.fontSize = `${siSize}em`;
+            siBtn.style.padding = `${20 + siSize * 3}px ${45 + siSize * 3}px`;
+            
+            // Mover el botón No a una posición aleatoria
+            const maxX = window.innerWidth - noBtn.offsetWidth - 50;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 50;
+            
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+            
+            // Efectos especiales
+            crearEmojis();
+            crearSignosVitales();
+            mostrarMensajeBroma();
+            
+            // Cambiar el texto del botón No después de varios intentos
+            if (intentosNo > 5) {
+                noBtn.textContent = "🩺 ¡VALE, DOCTOR!";
+                noBtn.style.background = "linear-gradient(45deg, #1565c0, #1976d2)";
+                noBtn.style.color = "white";
+                noBtn.style.boxShadow = "0 8px 25px rgba(21, 101, 192, 0.5)";
+                
+                noBtn.onclick = function() {
+                    siBtn.click();
+                };
+            }
+        });
+        
+        noBtn.addEventListener('click', function(event) {
+            if (intentosNo <= 5) {
+                event.preventDefault();
+                
+                const maxX = window.innerWidth - noBtn.offsetWidth - 50;
+                const maxY = window.innerHeight - noBtn.offsetHeight - 50;
+                
+                const randomX = Math.floor(Math.random() * maxX);
+                const randomY = Math.floor(Math.random() * maxY);
+                
+                noBtn.style.position = 'fixed';
+                noBtn.style.left = `${randomX}px`;
+                noBtn.style.top = `${randomY}px`;
+                
+                crearEmojis();
+                crearSignosVitales();
+                mostrarMensajeBroma();
+            }
+        });
+    </script>
+</body>
+</html>
